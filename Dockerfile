@@ -18,10 +18,11 @@ ARG TARGETVARIANT
 
 # kubectl is fetched from dl.k8s.io, which keeps every released version, so it can
 # be pinned exactly.
-ARG KUBECTL_VERSION=v1.37.2
+ARG KUBECTL_VERSION=v1.37.3
 
-# openssl is listed explicitly so apk takes the current openssl from this Alpine
-# branch, which also moves the libcrypto3/libssl3 libraries baked into alpine:3.24.
+# --upgrade moves the libcrypto3/libssl3 dependencies baked into alpine:3.24 to
+# the current revision for this branch. The openssl CLI itself is not installed:
+# no shipped tool needs it, and it carries the same library CVEs a second time.
 #
 # zlib cannot be dropped (apk-tools links libapk against it) and the alpine:3.24
 # rootfs still ships 1.3.2-r0 while v3.24/main carries 1.3.2-r1 (CVE-2026-85091).
@@ -32,7 +33,6 @@ RUN apk add --no-cache --upgrade \
       ca-certificates \
       curl \
       jq \
-      openssl \
       zlib \
     && update-ca-certificates \
     && jq --version

@@ -1,5 +1,37 @@
 # Changelog
 
+## v0.7.0 — 2026-11-30
+
+| tool | from | to |
+|------|------|----|
+| kubectl | v1.37.2 | v1.37.3 |
+
+Updates the bundled kubectl client to upstream stable v1.37.3. Alpine remains on 3.24, so the apk-installed tools and base packages are unchanged.
+
+
+Security remediation was applied after the table above was written. The image
+published for this version is alpine 3.24, kubectl v1.37.3, scanning as 1 Critical and 16 High.
+
+### Fixed
+
+- **libcrypto3** 3.5.9-r0 — 4 High: CVE-2026-107496, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692
+- **libssl3** 3.5.9-r0 — 4 High: CVE-2026-107496, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692
+- **openssl** 3.5.9-r0 — 9 High: CVE-2026-107493, CVE-2026-107494, CVE-2026-107496, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786, CVE-2026-88823, CVE-2026-95691, CVE-2026-95692
+- **zlib** 1.3.2-r1 — 1 Critical: CVE-2026-4738
+
+### Contents
+
+| tool | version |
+|------|---------|
+| alpine | 3.24.4 |
+| kubectl | v1.37.3 |
+| bash | 5.3.9 |
+| curl | 8.23.0 |
+| jq | 1.8.2 |
+| musl | 1.2.6-r3 |
+| openssl | 3.5.9-r1 |
+| ca-certificates | 20261020-r0 |
+
 ## v0.6.4 — 2026-11-02
 
 | tool | from | to |
