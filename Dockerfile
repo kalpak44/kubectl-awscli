@@ -28,7 +28,13 @@ ARG KUBECTL_VERSION=v1.37.3
 # rootfs still ships 1.3.2-r0 while v3.24/main carries 1.3.2-r1 (CVE-2026-85091).
 # --upgrade moves that one installed package to the current revision and nothing
 # else; it is scoped to the packages named here, not a whole-rootfs refresh.
+#
+# busybox has the same lag: the rootfs ships 1.37.0-r31 while v3.24/main carries
+# the 1.37.0-r32 security rebuild (CVE-2026-140044). busybox-binsh and ssl_client
+# are subpackages of the same source and follow it. Naming busybox pulls all
+# three to r32 and leaves apk-tools and the rest of the rootfs untouched.
 RUN apk add --no-cache --upgrade \
+      busybox \
       bash \
       ca-certificates \
       curl \

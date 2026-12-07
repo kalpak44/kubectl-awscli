@@ -1,5 +1,38 @@
 # Changelog
 
+## v0.7.1 — 2026-12-07
+
+| tool | from | to |
+|------|------|----|
+| alpine | 3.24 | 3.25 |
+
+Moves the base image from Alpine 3.24 to 3.25. The apk-installed tools follow the new release, including bash 5.3.9-r2, curl 8.23.0-r0, and jq 1.8.2-r0. kubectl remains at upstream stable v1.37.3.
+
+
+Security remediation was applied after the table above was written. The image
+published for this version is alpine 3.24, kubectl v1.37.3, scanning as 1 Critical and 6 High.
+
+### Fixed
+
+- **busybox** 1.37.0-r31 — 1 High: CVE-2026-140044
+- **busybox-binsh** 1.37.0-r31 — 1 High: CVE-2026-140044
+- **libcrypto3** 3.5.9-r1 — 5 High: CVE-2026-107493, CVE-2026-107494, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786
+- **libssl3** 3.5.9-r1 — 5 High: CVE-2026-107493, CVE-2026-107494, CVE-2026-121482, CVE-2026-124709, CVE-2026-84786
+- **ssl_client** 1.37.0-r31 — 1 High: CVE-2026-140044
+
+### Contents
+
+| tool | version |
+|------|---------|
+| alpine | 3.24.4 |
+| kubectl | v1.37.3 |
+| bash | 5.3.9 |
+| curl | 8.23.0 |
+| jq | 1.8.2 |
+| musl | 1.2.6-r3 |
+| openssl | 3.5.10-r0 |
+| ca-certificates | 20261020-r0 |
+
 ## v0.7.0 — 2026-11-30
 
 | tool | from | to |
