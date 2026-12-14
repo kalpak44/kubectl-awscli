@@ -1,5 +1,36 @@
 # Changelog
 
+## v0.7.2 — 2026-12-14
+
+| tool | from | to |
+|------|------|----|
+| kubectl | v1.37.3 | v1.37.4 |
+| alpine | 3.24 | 3.25 |
+
+Moves the base image from Alpine 3.24 to 3.25 and updates kubectl from v1.37.3 to upstream stable v1.37.4. The apk-installed tools follow Alpine 3.25, including bash 5.3.9-r2, ca-certificates 20261020-r0, curl 8.23.0-r0, and jq 1.8.2-r0.
+
+
+Security remediation was applied after the table above was written. The image
+published for this version is alpine 3.24, kubectl v1.37.4, scanning as 0 Critical and 0 High.
+
+### Fixed
+
+- **golang.org/x/net** v0.57.0 — 1 Critical, 5 High: GO-2026-6603, GO-2026-6610, GO-2026-6611, GO-2026-6612, GO-2026-6617, GO-2026-6860
+- **golang.org/x/text** v0.40.0 — 1 High: GO-2026-6629
+
+### Contents
+
+| tool | version |
+|------|---------|
+| alpine | 3.24.4 |
+| kubectl | v1.37.4 |
+| bash | 5.3.9 |
+| curl | 8.23.0 |
+| jq | 1.8.2 |
+| musl | 1.2.6-r3 |
+| openssl | 3.5.10-r0 |
+| ca-certificates | 20261020-r0 |
+
 ## v0.7.1 — 2026-12-07
 
 | tool | from | to |

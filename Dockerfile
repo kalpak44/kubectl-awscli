@@ -18,7 +18,7 @@ ARG TARGETVARIANT
 
 # kubectl is fetched from dl.k8s.io, which keeps every released version, so it can
 # be pinned exactly.
-ARG KUBECTL_VERSION=v1.37.3
+ARG KUBECTL_VERSION=v1.37.4
 
 # --upgrade moves the libcrypto3/libssl3 dependencies baked into alpine:3.24 to
 # the current revision for this branch. The openssl CLI itself is not installed:
