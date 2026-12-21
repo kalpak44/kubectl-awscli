@@ -11,14 +11,14 @@
 # aws-cli is deliberately absent. On Alpine it is the Python build, which pulled in a
 # Python runtime and around sixty packages — and those packages, not this image's own
 # tools, carried every Critical finding it had.
-FROM alpine:3.24
+FROM alpine:3.25
 
 ARG TARGETARCH
 ARG TARGETVARIANT
 
 # kubectl is fetched from dl.k8s.io, which keeps every released version, so it can
 # be pinned exactly.
-ARG KUBECTL_VERSION=v1.37.4
+ARG KUBECTL_VERSION=v1.38.0
 
 # --upgrade moves the libcrypto3/libssl3 dependencies baked into alpine:3.24 to
 # the current revision for this branch. The openssl CLI itself is not installed:

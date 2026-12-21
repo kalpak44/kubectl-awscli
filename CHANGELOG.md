@@ -1,5 +1,35 @@
 # Changelog
 
+## v0.8.0 — 2026-12-21
+
+| tool | from | to |
+|------|------|----|
+| kubectl | v1.37.4 | v1.38.0 |
+| alpine | 3.24 | 3.25 |
+
+Updates kubectl from v1.37.4 to upstream stable v1.38.0 and moves the base image from Alpine 3.24 to 3.25. kubectl v1.38 adds auto-completion to `kubectl explain` and makes the `kubectl debug` sysadmin profile detect Windows nodes and use Host Process containers, along with several CLI bug fixes. The apk-installed tools follow Alpine 3.25, including bash 5.3.9-r2, ca-certificates 20261020-r0, curl 8.24.0-r0, and jq 1.8.2-r0.
+
+
+### Fixed
+
+- **busybox** 1.37.0-r32 — 4 High: CVE-2026-124747, CVE-2026-38753, CVE-2026-38754, CVE-2026-38755
+- **busybox-binsh** 1.37.0-r32 — 4 High: CVE-2026-124747, CVE-2026-38753, CVE-2026-38754, CVE-2026-38755
+- **ssl_client** 1.37.0-r32 — 4 High: CVE-2026-124747, CVE-2026-38753, CVE-2026-38754, CVE-2026-38755
+- **stdlib** go1.26.11 — 3 High: GO-2026-7037, GO-2026-7051, GO-2026-7052
+
+### Contents
+
+| tool | version |
+|------|---------|
+| alpine | 3.25.1 |
+| kubectl | v1.38.0 |
+| bash | 5.3.9 |
+| curl | 8.24.0 |
+| jq | 1.8.2 |
+| musl | 1.2.6-r7 |
+| openssl | 3.5.10-r0 |
+| ca-certificates | 20261020-r0 |
+
 ## v0.7.2 — 2026-12-14
 
 | tool | from | to |
